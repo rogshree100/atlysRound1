@@ -21,8 +21,9 @@ export default function PostItem({ post, requireAuth, notImplemented }: PostItem
 
   const timeAgo = formatTimeAgo(post.createdAt, now);
 
-  const emojis = ['😀', '👍', '💀'];
-  const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+  const emojis = ["😀", "👍", "💀"];
+  const [randomEmoji] = useState(() => emojis[Math.floor(Math.random() * emojis.length)]);
+
 
   return (
     <article className="bg-white border border-gray-200 rounded-lg p-3 sm:p-4">
